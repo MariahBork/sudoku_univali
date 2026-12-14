@@ -2,16 +2,16 @@
 // Aluno: Mariah Bork
 
 #include <iostream>
-#include <cstdlib> //propÛsito geral, rand() e srand().
-#include <time.h> //data e hora, gerador de n˙meros aleatÛrios.
+#include <cstdlib> //prop√≥sito geral, rand() e srand().
+#include <time.h> //data e hora, gerador de n√∫meros aleat√≥rios.
 
 using namespace std;
 
 int sudoku[9][9];
 int sudoku_tabuleiro[9][9];
 
-//JOGOS POSSÕVEIS
-//matrizes prÈ-definidas que representam diferentes tabuleiros de Sudoku.
+//JOGOS POSS√çVEIS
+//matrizes pr√©-definidas que representam diferentes tabuleiros de Sudoku.
 
 int M0[9][9]={{0,7,0,4,0,0,5,0,0},{0,1,0,3,2,0,0,8,4},{9,0,0,0,6,1,0,0,0},{0,0,5,0,8,0,0,2,9},{0,2,9,7,0,5,1,6,0},{6,8,0,0,4,0,7,0,0},{0,0,0,8,1,0,0,0,7},{8,0,0,0,5,4,0,3,0},{0,0,2,0,0,3,0,4,0}};
 
@@ -33,33 +33,33 @@ int M8[9][9]={{0,4,0,0,0,2,3,0,8},{0,3,1,0,6,0,0,0,0},{7,9,0,1,8,0,0,6,0},{1,0,4
 
 int M9[9][9]={{5,0,6,0,0,9,0,0,8},{9,4,0,0,7,0,5,0,0},{0,8,0,5,0,2,0,1,0},{0,5,0,4,6,0,0,0,7},{8,0,3,0,0,0,6,0,4},{7,0,0,0,8,1,0,3,0},{0,9,0,7,0,6,0,5,0},{0,0,2,0,3,0,0,4,9},{1,0,0,8,0,0,7,0,2}};
 
-//CRIA«√O DO MENU INICIAL
+//CRIA√á√ÉO DO MENU INICIAL
 
 void menu1(){
 
     cout<<"======= SUDOKU ======="<<endl<<endl;
     cout<<"Seja bem-vindo(a)!"<<endl<<endl;
     cout<<"COMO JOGAR:"<<endl;
-    cout<<"*Sudoku È um jogo de lÛgica e raciocÌnio que se joga em uma grade 9x9 (que È composta por nove regiıes de 3x3)."<<endl;
-    cout<<"*O jogador precisa preencher os espaÁos que est„o faltando seguindo algumas regras."<<endl<<endl;
+    cout<<"*Sudoku √© um jogo de l√≥gica e racioc√≠nio que se joga em uma grade 9x9 (que √© composta por nove regi√µes de 3x3)."<<endl;
+    cout<<"*O jogador precisa preencher os espa√ßos que est√£o faltando seguindo algumas regras."<<endl<<endl;
     cout<<"REGRAS:"<<endl;
-    cout<<"*N„o podem haver n˙meros repetidos nas linhas horizontais e verticais, assim como na regiıes 3x3."<<endl<<endl;
+    cout<<"*N√£o podem haver n√∫meros repetidos nas linhas horizontais e verticais, assim como na regi√µes 3x3."<<endl<<endl;
     cout<<"OBJETIVO:"<<endl;
-    cout<<"*Preencher todas as cÈlulas da grade 9x9 com n˙meros de 1 a 9, de forma que:"<<endl;
-    cout<<"*Cada linha, coluna e regi„o 3x3 contenha todos os n˙meros de 1 a 9, sem repetiÁıes."<<endl<<endl;
+    cout<<"*Preencher todas as c√©lulas da grade 9x9 com n√∫meros de 1 a 9, de forma que:"<<endl;
+    cout<<"*Cada linha, coluna e regi√£o 3x3 contenha todos os n√∫meros de 1 a 9, sem repeti√ß√µes."<<endl<<endl;
     cout<<"Iniciar o jogo -> 1"<<endl;
     cout<<"Sair -> 2 "<<endl<<endl;
     cout<<"Digite a sua escolha:"<<endl;
 }
 
-//CRIA«√O DO TABULEIRO
+//CRIA√á√ÉO DO TABULEIRO
 
 void inicializarsudoku() {
-    srand(time(0)); //inicializa o gerador de n˙meros aleatÛrios
+    srand(time(0)); //inicializa o gerador de n√∫meros aleat√≥rios
 
-    int s = rand() % 10; //gera um n˙mero aleatÛrio entre 0 e 9
+    int s = rand() % 10; //gera um n√∫mero aleat√≥rio entre 0 e 9
 
-    switch (s) { //seleciona uma das matrizes prÈ-definidas com base no n˙mero aleatÛrio gerado e copia para a matriz sudoku.
+    switch (s) { //seleciona uma das matrizes pr√©-definidas com base no n√∫mero aleat√≥rio gerado e copia para a matriz sudoku.
         case 0:
             for (int i = 0; i < 9; i++) {
                 for (int j = 0; j < 9; j++) {
@@ -138,7 +138,7 @@ void inicializarsudoku() {
     }
 }
 
-//IMPRESS√O DO TABULEIRO
+//IMPRESS√ÉO DO TABULEIRO
 
 void imprimirsudoku() {
     cout << "============= SUDOKU =============" << endl << endl;
@@ -162,7 +162,7 @@ void imprimirsudoku() {
     cout << "  -------------------------------------" << endl;
 }
 
-//CHECANDO SE O TABULEIRO EST¡ TODO PREENCHIDO
+//CHECANDO SE O TABULEIRO EST√Å TODO PREENCHIDO
 
 bool check1 (){
 
@@ -172,13 +172,13 @@ bool check1 (){
 
         for (int j = 0; j < 9; j++) { //percorre todas as colunas da linha atual
 
-            if (sudoku_tabuleiro[i][j] != 0) { //verifica se a cÈlula atual do tabuleiro de Sudoku n„o est· vazia
+            if (sudoku_tabuleiro[i][j] != 0) { //verifica se a c√©lula atual do tabuleiro de Sudoku n√£o est√° vazia
 
                 cont++;
             }
         }
     }
-    if (cont == 81) { //verifica se todas as 81 cÈlulas do tabuleiro est„o preenchidas
+    if (cont == 81) { //verifica se todas as 81 c√©lulas do tabuleiro est√£o preenchidas
         return true;
     }
     else
@@ -194,11 +194,11 @@ bool checkfinal () {
     for(int i=0; i<9; i++){ //percorre todas as linhas e colunas do tabuleiro
         for(int k=0; k<8; k++){
             for(int j=k; j<8; j++){
-                //verifica se os elementos das linhas s„o diferentes
+                //verifica se os elementos das linhas s√£o diferentes
                 if (sudoku_tabuleiro[i][k]!=sudoku_tabuleiro[i][j+1]){
                     contL++;
                 }
-                //verifica se os elementos das colunas s„o diferentes
+                //verifica se os elementos das colunas s√£o diferentes
                 if (sudoku_tabuleiro[k][i]!=sudoku_tabuleiro[j+1][i]){
                     contC++;
                 }
@@ -211,11 +211,11 @@ bool checkfinal () {
     for(int i=0; i<3; i++){
         for(int k=0; k<2; k++){
             for (int j = k; j < 2; j++) {
-            //verifica se os elementos na mesma linha dentro do quadrante 1 s„o diferentes
+            //verifica se os elementos na mesma linha dentro do quadrante 1 s√£o diferentes
             if (sudoku_tabuleiro[i][k] != sudoku_tabuleiro[i][j + 1]) {
                 contQ1++;
             }
-            //verifica se os elementos na mesma coluna dentro do quadrante 1 s„o diferentes
+            //verifica se os elementos na mesma coluna dentro do quadrante 1 s√£o diferentes
             if (sudoku_tabuleiro[k][i] != sudoku_tabuleiro[j + 1][i]) {
                 contQ1++;
                 }
@@ -291,11 +291,11 @@ bool checkfinal () {
     for(int i=3; i<6; i++){
         for(int k=3; k<5; k++){
             for(int j=k; j<5; j++){
-                //verifica se os elementos na mesma linha dentro do quadrante 5 s„o diferentes
+                //verifica se os elementos na mesma linha dentro do quadrante 5 s√£o diferentes
                 if (sudoku_tabuleiro[i][k]!=sudoku_tabuleiro[i][j+1]){
                     contQ5++;
                 }
-                //verifica se os elementos na mesma coluna dentro do quadrante 5 s„o diferentes
+                //verifica se os elementos na mesma coluna dentro do quadrante 5 s√£o diferentes
                 if (sudoku_tabuleiro[k][i]!=sudoku_tabuleiro[j+1][i]){
                     contQ5++;
                 }
@@ -371,18 +371,18 @@ bool checkfinal () {
     for(int i=6; i<9; i++){
         for(int k=6; k<8; k++){
             for(int j=k; j<8; j++){
-                //verifica se os elementos na mesma linha dentro do quadrante 9 s„o diferentes
+                //verifica se os elementos na mesma linha dentro do quadrante 9 s√£o diferentes
                 if (sudoku_tabuleiro[i][k]!=sudoku_tabuleiro[i][j+1]){
                     contQ9++;
                 }
-                //verifica se os elementos na mesma coluna dentro do quadrante 9 s„o diferentes
+                //verifica se os elementos na mesma coluna dentro do quadrante 9 s√£o diferentes
                 if (sudoku_tabuleiro[k][i]!=sudoku_tabuleiro[j+1][i]){
                     contQ9++;
                 }
             }
         }
     }
-    //verifica se todas as condiÁıes s„o atendidas
+    //verifica se todas as condi√ß√µes s√£o atendidas
     if(contL==324 && contC==324 && contQ1==18 && contQ2==18 && contQ3==18 && contQ4==18 && contQ5==18 && contQ6==18 && contQ7==18 && contQ8==18 && contQ9==18){
         return true;
     }
@@ -392,43 +392,117 @@ bool checkfinal () {
 
 //EM JOGO
 
+// Verifica se `valor` pode ser colocado em (linha, coluna): precisa respeitar
+// a linha, a coluna e o quadrante 3x3 sem repetir n√∫mero.
+bool posicaoValida(int linha, int coluna, int valor) {
+    for (int j = 0; j < 9; j++) {
+        if (sudoku_tabuleiro[linha][j] == valor) { // j√° existe na linha
+            return false;
+        }
+    }
+
+    for (int i = 0; i < 9; i++) {
+        if (sudoku_tabuleiro[i][coluna] == valor) { // j√° existe na coluna
+            return false;
+        }
+    }
+
+    int inicioLinha = (linha / 3) * 3; // canto superior esquerdo do quadrante
+    int inicioColuna = (coluna / 3) * 3;
+    for (int i = inicioLinha; i < inicioLinha + 3; i++) {
+        for (int j = inicioColuna; j < inicioColuna + 3; j++) {
+            if (sudoku_tabuleiro[i][j] == valor) { // j√° existe no quadrante
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+// Verifica se o tabuleiro est√° completo E correto.
+bool tabuleiroCorreto() {
+    for (int i = 0; i < 9; i++) {
+        for (int j = 0; j < 9; j++) {
+            int valor = sudoku_tabuleiro[i][j];
+            if (valor < 1 || valor > 9) {
+                return false;
+            }
+            sudoku_tabuleiro[i][j] = 0; // tira do tabuleiro para n√£o comparar consigo mesmo
+            bool ok = posicaoValida(i, j, valor);
+            sudoku_tabuleiro[i][j] = valor; // devolve
+            if (!ok) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+//EM JOGO
+
 int main () {
 
-    int x,linha,coluna,valor;
+    int x, linha, coluna, valor;
 
-    menu1(); //exibe o menu inicial e lÍ a opÁ„o do usu·rio
+    menu1(); //exibe o menu inicial e l√™ a op√ß√£o do usu√°rio
     cin>>x;
 
-    //verifica se a opÁ„o È v·lida (1 (jogar) ou 2 (sair)) e solicita novamente se n„o for
+    //verifica se a op√ß√£o √© v√°lida (1 (jogar) ou 2 (sair)) e solicita novamente se n√£o for
     while(x!=1&&x!=2){
         menu1();
         cin>>x;
     }
     cout<<endl;
 
-    //loop que continua atÈ o usu·rio escolher sair (x == 2)
+    //loop que continua at√© o usu√°rio escolher sair (x == 2)
     while (x!=2){
         inicializarsudoku();
         while (check1()==false){
             imprimirsudoku();
             cout<<endl;
-            cout << "Informe a linha (horizontal), coluna (vertical) e valor que vocÍ deseja inserir:"<<endl;
-            cin >> linha >> coluna >> valor;
+            cout << "Informe a linha (horizontal), coluna (vertical) e valor que voc√™ deseja inserir (1-9, 0 para apagar):"<<endl;
+            if (!(cin >> linha >> coluna >> valor)) {
+                break; // entrada encerrada
+            }
 
-            //verifica se o valor est· entre 0 e 9, solicita novamente se n„o estiver
-            while (valor < 0 || valor >9){
-                cin>>valor;
+            // valida a coordenada antes de acessar o tabuleiro
+            if (linha < 1 || linha > 9 || coluna < 1 || coluna > 9) {
+                cout << "Posi√ß√£o inv√°lida! Use linha e coluna de 1 a 9." << endl;
+                continue;
             }
-            //verifica se a posiÁ„o no tabuleiro est· vazia ou diferente do valor inicial
-            if (sudoku_tabuleiro[linha-1][coluna-1]==0 || sudoku[linha-1][coluna-1]!=sudoku_tabuleiro[linha-1][coluna-1]){
-                sudoku_tabuleiro[linha-1][coluna-1] = valor; //insere o valor no tabuleiro
+
+            // valida o valor digitado
+            if (valor < 0 || valor > 9) {
+                cout << "Valor inv√°lido! Use de 1 a 9 (ou 0 para apagar)." << endl;
+                continue;
             }
-            checkfinal ();
+
+            int l = linha - 1, c = coluna - 1;
+
+            // n√£o deixa mexer numa casa que veio preenchida no tabuleiro original
+            if (sudoku[l][c] != 0) {
+                cout << "Essa posi√ß√£o j√° vem preenchida no tabuleiro." << endl;
+                continue;
+            }
+
+            if (valor == 0) { // 0 apaga a jogada
+                sudoku_tabuleiro[l][c] = 0;
+                continue;
+            }
+
+            // s√≥ aceita se n√£o repetir na linha, coluna ou quadrante
+            if (!posicaoValida(l, c, valor)) {
+                cout << "Valor " << valor << " j√° existe na linha, coluna ou quadrante." << endl;
+                continue;
+            }
+
+            sudoku_tabuleiro[l][c] = valor;
         }
         imprimirsudoku();
         cout<<endl;
-        if (checkfinal()==true)
-            cout<<"ParabÈns, vocÍ completou o Sudoku!!"<<endl;
+        if (tabuleiroCorreto())
+            cout<<"Parab√©ns, voc√™ completou o Sudoku!!"<<endl;
         else
             cout<<"Jogo incorreto... Tente novamente!"<<endl;
         cout<<endl;
@@ -437,7 +511,7 @@ int main () {
         menu1();
         cin>>x;
 
-        //verifica se a opÁ„o È v·lida (1 (jogar) ou 2 (sair)) e solicita novamente se n„o for
+        //verifica se a op√ß√£o √© v√°lida (1 (jogar) ou 2 (sair)) e solicita novamente se n√£o for
         while(x!=1&&x!=2){
             menu1();
             cin>>x;
@@ -446,9 +520,3 @@ int main () {
     cout<<"Jogo finalizado!"<<endl;
     return 0;
 }
-
-
-
-
-
-
